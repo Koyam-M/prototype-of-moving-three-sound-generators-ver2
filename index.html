@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <title>3D Sound Mixer</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="canvas-container"></div>
+    <div id="controls-panel">
+      <h2>操作パネル</h2>
+      <div class="info">
+        オブジェクトを選択し、<br />
+        「記録開始」を押して<br />
+        動きを記録します。
+      </div>
+
+      <div class="control-group">
+        <h3>オブジェクト選択</h3>
+        <button id="select-drums-btn">ドラム (箱)</button>
+        <button id="select-bass-btn">ベース (球)</button>
+        <button id="select-melody-btn">メロディ (円錐)</button>
+      </div>
+      <div class="control-group">
+        <h3>音源をアップロード</h3>
+        <label for="drums-upload">ドラム (箱):</label>
+        <input type="file" id="drums-upload" accept=".mp3,.wav" />
+        <br /><br />
+        <label for="bass-upload">ベース (球):</label>
+        <input type="file" id="bass-upload" accept=".mp3,.wav" />
+        <br /><br />
+        <label for="melody-upload">メロディ (円錐):</label>
+        <input type="file" id="melody-upload" accept=".mp3,.wav" />
+      </div>
+      <div class="control-group">
+        <h3>サウンド</h3>
+        <button id="play-btn" disabled>全て再生</button>
+        <button id="stop-btn" disabled>全て停止</button>
+
+        <div class="volume-controls">
+          <label for="drums-volume">ドラム (箱):</label>
+          <input
+            type="range"
+            id="drums-volume"
+            min="0"
+            max="2"
+            value="1"
+            step="0.01"
+          />
+
+          <label for="bass-volume">ベース (球):</label>
+          <input
+            type="range"
+            id="bass-volume"
+            min="0"
+            max="2"
+            value="1"
+            step="0.01"
+          />
+
+          <label for="melody-volume">メロディ (円錐):</label>
+          <input
+            type="range"
+            id="melody-volume"
+            min="0"
+            max="2"
+            value="1"
+            step="0.01"
+          />
+        </div>
+      </div>
+      <div class="control-group">
+        <h3>動きを記録</h3>
+        <button id="record-start-btn" disabled>記録開始</button>
+        <button id="record-stop-btn" disabled>記録停止</button>
+        <button id="clear-path-btn">選択中の記録をクリア</button>
+      </div>
+
+      <div class="control-group">
+        <h3>動きの再生</h3>
+        <button id="play-motion-btn">再生</button>
+        <button id="rewind-selected-btn">選択中を初期位置へ</button>
+        <button id="rewind-all-btn">全て初期位置へ</button>
+      </div>
+    </div>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.167.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.167.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
